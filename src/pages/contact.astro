@@ -10,23 +10,23 @@ const permalink = 'https://stefenphelps.com/contact';
 
 <Layout title={title} description={description} permalink={permalink} pageType='ContactPage'>
 	<Header activeNav='contact' />
-	<main>
+	<main id='main' tabindex='-1'>
 		<article class='wrapper contact-page'>
 			<h1>{title}</h1>
 			<p>
 				You can connect with me on <a href='https://twitter.com/stefen'>Twitter</a>, <a href='https://www.linkedin.com/in/stefenphelps/'>LinkedIn</a>, or use the form below.
 			</p>
-			<form name='contact' action='/success' method='POST' data-netlify='true' netlify-honeypot='website'>
+			<form name='contact' action='/success/' data-astro-reload method='POST' data-netlify='true' netlify-honeypot='website'>
 				<label hidden>
 					Website <input name='website' />
 				</label>
 				<label>
 					Name
-					<input type='text' name='name' required />
+					<input type='text' name='name' autocomplete='name' required />
 				</label>
 				<label>
 					Email
-					<input type='email' name='email' required />
+					<input type='email' name='email' autocomplete='email' required />
 				</label>
 				<div>
 					<label for='message'>Message</label>

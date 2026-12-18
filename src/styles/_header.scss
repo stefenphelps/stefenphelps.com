@@ -110,6 +110,9 @@
       @media (prefers-color-scheme: dark) {
         display: block;
       }
+      html[data-color-scheme='dark'] & {
+        display: block;
+      }
       html[data-color-scheme='light'] & {
         display: none;
       }
@@ -117,6 +120,9 @@
     &-sun {
       display: block;
       @media (prefers-color-scheme: dark) {
+        display: none;
+      }
+      html[data-color-scheme='dark'] & {
         display: none;
       }
       html[data-color-scheme='light'] & {

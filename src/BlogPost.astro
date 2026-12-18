@@ -27,14 +27,14 @@ const sortedPosts = filteredPosts.sort((a, b) =>
 <Layout
   title={post.data.title}
   description={post.data.description}
-  heroImage={post.data.heroImage ? post.data.heroImage.src : '' }
+  heroImage={post.data.heroImage?.src}
   post={post}
 >
   <Header activeNav="blog" />
-  <main>
+  <main id='main' tabindex='-1'>
     <article class="article">
       <div class="wrapper wrapper--wide" style="text-align: center;" transition:name={`heroimage-${post.id}`}>
-        {post.data.heroImage && <Image src={post.data.heroImage} alt={post.data.title} loading="eager" width="1040" densities={[1, 2]} /> }
+        {post.data.heroImage && <Image src={post.data.heroImage} alt={post.data.title} loading="eager" fetchpriority="high" width="1040" densities={[1, 2]} /> }
       </div>
       <div class="wrapper">
         <h1 transition:name={`heading-${post.id}`}>{post.data.title}</h1>

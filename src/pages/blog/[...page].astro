@@ -28,7 +28,7 @@ if (page.currentPage > 1) title += ` — Page ${page.currentPage}`;
 
 <Layout title={title} description={description} permalink={permalink} pageType='CollectionPage' posts={page.data} listStart={page.start}>
 	<Header activeNav='blog' />
-	<main class='wrapper wrapper--wide'>
+	<main id='main' tabindex='-1' class='wrapper wrapper--wide'>
 		<h1 class='blog-title'>{title}</h1>
 		<p class='blog-description'>
 			My thoughts on web development and sometimes other things. You could also check out the

@@ -37,7 +37,7 @@ const { activeNav } = Astro.props;
 			</li>
 		</ul>
 	</nav>
-	<button class='header-toggle'>
+	<button class='header-toggle' type='button' aria-label='Toggle color scheme'>
 		<svg
 			xmlns='http://www.w3.org/2000/svg'
 			viewBox='0 0 512 512'
@@ -45,7 +45,6 @@ const { activeNav } = Astro.props;
 			width='20'
 			height='20'
 		>
-			<title>Toggle Light Mode</title>
 			<path
 				class='fa-primary'
 				d='M332.3 426.4c-93.13 17.75-178.5-53.63-178.5-147.6c0-54.25 29-104 76-130.9c7.375-4.125 5.45-15.12-2.8-16.62C108.7 109.4 0 200 0 320c0 106 85.76 192 191.8 192c59.25 0 113.2-26.79 148.9-71.04C346.1 434.5 340.3 424.8 332.3 426.4z'
@@ -61,7 +60,6 @@ const { activeNav } = Astro.props;
 			width='20'
 			height='20'
 		>
-			<title>Toggle Dark Mode</title>
 			<path
 				class='fa-primary'
 				d='M256 144C194.1 144 144 194.1 144 256c0 61.86 50.14 112 112 112s112-50.14 112-112C368 194.1 317.9 144 256 144z'

@@ -10,7 +10,7 @@ const permalink = 'https://stefenphelps.com/about';
 
 <Layout title={title} description={description} permalink={permalink} pageType='ProfilePage'>
 	<Header activeNav='about' />
-	<main class='wrapper about-page'>
+	<main id='main' tabindex='-1' class='wrapper about-page'>
 		<article>
 			<h1 style='margin: 0;'>{title}</h1>
 			<form>
@@ -194,6 +194,7 @@ const permalink = 'https://stefenphelps.com/about';
 	var personalContent = document.querySelector('.personal-content');
 	
 	function animate() {
+		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 		progresssBars.forEach(function (item) {
 			var theFinalNumber = item.value;
 			item.classList.remove('ready');

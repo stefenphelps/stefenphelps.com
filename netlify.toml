@@ -8,8 +8,8 @@
 	[headers.values]
 		X-Frame-Options = "DENY"
 		X-Content-Type-Options = "nosniff"
-		X-XSS-Protection = "1; mode=block"
-		Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'  *.codepenassets.com *.codepen.io codepen.io *.twitter.com; font-src 'self' 'unsafe-inline' gstatic.com *.gstatic.com; style-src 'self' 'unsafe-inline' googleapis.com *.googleapis.com; media-src 'self' *.bluleadz.com; img-src 'self' *.twitter.com data:; frame-src 'self' *.codepen.io *.twitter.com codepen.io youtube.com *.youtube.com; connect-src 'self' *.googleapis.com data:;"
+		Referrer-Policy = "strict-origin-when-cross-origin"
+		Content-Security-Policy = "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' *.codepenassets.com *.codepen.io codepen.io *.twitter.com; font-src 'self' gstatic.com *.gstatic.com; style-src 'self' 'unsafe-inline' googleapis.com *.googleapis.com; media-src 'self' *.bluleadz.com; img-src 'self' *.twitter.com data:; frame-src 'self' *.codepen.io *.twitter.com codepen.io youtube.com *.youtube.com; connect-src 'self' *.googleapis.com data:;"
 
 [[headers]]
 	for = "/manifest.webmanifest"
@@ -17,7 +17,7 @@
 		Content-Type = "application/manifest+json"
 
 [[headers]]
-	for = "/assets/*"
+	for = "/_astro/*"
 	[headers.values]
 		cache-control = "max-age=31536000, immutable"
 
@@ -31,7 +31,7 @@
 	
 [[redirects]]	
 	from = "/pros-cons-using-wordpress-page-builders/basic-vs-complex-layout"
-	to = "/blog/pros-cons-using-wordpress-page-builders/basic-vs-complex-layout"
+	to = "/blog/pros-cons-using-wordpress-page-builders/"
 	
 [[redirects]]	
 	from = "/progressive-image-loading-with-hubspot"

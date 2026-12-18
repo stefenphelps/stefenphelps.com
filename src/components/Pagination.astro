@@ -13,7 +13,7 @@ const totalPages = Math.ceil(totalPosts / 10);
 ---
 
 <div class="wrapper">
-  <nav class="pagination">
+  <nav class="pagination" aria-label="Blog pages">
     {
       prevUrl ? (
         <a class="pagination-prev" href={prevUrl} aria-label="Previous Page">Previous</a>

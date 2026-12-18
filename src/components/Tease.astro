@@ -61,8 +61,10 @@ const timeAgoLabel = new Date(post.data.publishDate).toLocaleDateString("en-US",
 				transition: 900ms ease;
 			}
 		}
-		&:hover img {
-			transform: scale(1.1);
+		@media (prefers-reduced-motion: no-preference) {
+			&:hover img {
+				transform: scale(1.1);
+			}
 		}
 		&-text {
 			flex: 1 1 300px;

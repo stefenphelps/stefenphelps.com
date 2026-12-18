@@ -1,24 +1,12 @@
 # Stefen Phelps' Personal Website
 
-## Site Structure
+## Development
 
-My site contains the following folders:
+Use Node.js 22.23.4 or later and npm. Run `npm ci` to install the locked dependencies, then `npm run dev` for local development. Run `npm run check` and `npm run build` before deploying. Preview the static build with `npm run preview`.
 
-```
-/
-├── public/
-├── src/
-│   ├── components/
-│   └── pages/
-│   └── styles/
-│   └── scripts/
-```
+Pages live in `src/pages/`, blog posts in `src/content/blog/`, shared components in `src/components/`, and global styles in `src/styles/`. Put files referenced directly by URL, such as videos embedded in Markdown HTML, in `public/`.
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name. If the page has brackets in it's name it's a [dynamic route](https://docs.astro.build/en/core-concepts/routing/).
-
-`src/components/` is where I put anything that I want to re-use inside pages. All client side JS is put into the `scripts` folder.
-
-All global styles are in `styles`. Individual page or component styles are in each page or component file inside `<style>` tags.
+The npm override for SVGO 4.1.0 selects the patched CSS parser. Recheck it when upgrading Astro or SVGO. TypeScript stays on 6 while `@astrojs/check` requires 5 or 6.
 
 ## Structured Data
 
@@ -26,6 +14,6 @@ All global styles are in `styles`. Individual page or component styles are in ea
 
 Blog posts receive `BlogPosting` markup from their existing frontmatter, including the author, publication date, categories, and hero image when provided. Blog archive pages use `CollectionPage`, `Blog`, and an `ItemList` containing only the posts displayed on that page. Canonical URLs and schema IDs use the production origin and trailing slashes, including for paginated archives and local previews.
 
-New pages using `Base.astro` automatically receive basic markup. Pass `pageType` for a specific page type, `post` for a blog entry, or `posts` and `listStart` for a paginated listing. Use `structuredData={false}` for error pages, as the 404 page does. Update the shared person data if the job title, employer, or linked social profiles change. Modification dates, ratings, and other unavailable facts are deliberately omitted.
+New pages using `Base.astro` automatically receive basic markup. Pass `pageType` for a specific page type, `post` for a blog entry, or `posts` and `listStart` for a paginated listing. Use `noindex` to omit canonical and structured data on utility pages like the 404 and contact confirmation. Exclude these routes from the sitemap in `astro.config.mjs`. Update the shared person data if the job title, employer, or linked social profiles change. Modification dates, ratings, and other unavailable facts are deliberately omitted.
 
 Validate changes with `npm run check` and `npm run build`, then inspect the rendered JSON-LD in `dist`. Public URLs can also be checked with the [Schema.org Validator](https://validator.schema.org/) and [Google Rich Results Test](https://search.google.com/test/rich-results).

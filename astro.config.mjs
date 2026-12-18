@@ -11,8 +11,8 @@ export default defineConfig({
 			theme: 'material-theme-darker'
 		}
 	},
-	integrations: [sitemap()],
+	integrations: [sitemap({ filter: (url) => new URL(url).pathname !== '/success/' })],
 	prefetch: {
-		defaultStrategy: 'viewport'
+		defaultStrategy: 'hover'
 	}
 });

@@ -8,6 +8,7 @@ body {
 
 main {
   padding-top: 1.5rem;
+  scroll-margin-top: 7rem;
 }
 
 .wrapper {
@@ -22,4 +23,16 @@ main {
 
 .lg-loader {
   background-color: var(--accent);
+}
+
+.skip-link {
+  position: fixed;
+  top: 0;
+  left: 1rem;
+  z-index: 1001;
+  background: var(--bg);
+  padding: 0.75rem;
+  &:not(:focus) {
+    transform: translateY(-150%);
+  }
 }

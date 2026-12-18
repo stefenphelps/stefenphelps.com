@@ -60,14 +60,16 @@
 // user override OS preference
 html {
 	&[data-color-scheme='light'] {
+		color-scheme: light;
 		@include lightColorTheme();
 	}
 	&[data-color-scheme='dark'] {
+		color-scheme: dark;
 		@include darkColorTheme();
 	}
 }
 
 ::selection {
 	background: var(--accent-darker);
-	color: white;
+	color: var(--bg);
 }

@@ -13,7 +13,7 @@
       }
     };
 
-    updateTimeago();
+    document.addEventListener("astro:page-load", updateTimeago);
     setInterval(updateTimeago, 60 * 1000);
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden) updateTimeago();
